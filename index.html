@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Vanguard - An award-winning, high-fidelity UI/UX design showcase of an ultra-premium, cutting-edge luxury streetwear brand.">
+    <title>VANGUARD / Luxury Streetwear & High-Fashion Editorial</title>
+    
+    <!-- Google Fonts: Syne (bold sans), Cormorant Garamond (editorial serif), Inter (clean copy) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@200;300;400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Premium Studio Gallery Wrapper -->
+    <div class="studio-gallery-wrapper">
+        
+        <!-- Showcase Control Panel (Dribbble/Awwwards Presentation Widget) -->
+        <aside class="control-panel" id="control-panel" aria-label="Showcase Controls">
+            <div class="control-header">
+                <div class="panel-tag"><span class="pulse-dot"></span> STUDIO MODE</div>
+                <h2>Vanguard Showcase</h2>
+                <p class="panel-subtitle">Interactive 3D Layer Showcase</p>
+            </div>
+            
+            <div class="control-group">
+                <label class="control-label">Presentation View</label>
+                <div class="view-toggles">
+                    <button class="view-btn active" id="btn-flat" data-view="flat">
+                        <i class="fa-solid fa-rectangle-ad"></i> Flat Site
+                    </button>
+                    <button class="view-btn" id="btn-3d" data-view="3d">
+                        <i class="fa-solid fa-cube"></i> 3D Showcase
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-group view-3d-only hidden">
+                <label class="control-label">Perspective Angles</label>
+                <div class="preset-grid">
+                    <button class="preset-btn active" id="preset-default">Default Isometric</button>
+                    <button class="preset-btn" id="preset-exploded">Exploded Depth</button>
+                    <button class="preset-btn" id="preset-topdown">Top-Down Tilt</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Studio Spotlight Intensity</label>
+                <div class="slider-container">
+                    <input type="range" id="light-intensity" min="0" max="100" value="60">
+                    <span id="light-val" class="slider-value">60%</span>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label class="control-label">Cyber-Orange Glow</label>
+                <div class="slider-container">
+                    <input type="range" id="neon-glow" min="10" max="150" value="80">
+                    <span id="glow-val" class="slider-value">80%</span>
+                </div>
+            </div>
+
+            <div class="control-group view-3d-only hidden">
+                <label class="control-label">Layer Separation (Depth)</label>
+                <div class="slider-container">
+                    <input type="range" id="layer-separation" min="10" max="150" value="50">
+                    <span id="sep-val" class="slider-value">50px</span>
+                </div>
+            </div>
+
+            <div class="control-footer">
+                <button class="reset-btn" id="btn-reset-view">
+                    <i class="fa-solid fa-rotate-left"></i> Reset Defaults
+                </button>
+                <div class="credits">Creative Agency v1.0</div>
+            </div>
+        </aside>
+
+        <!-- Main Viewport containing the E-Commerce Website -->
+        <main class="viewport-container" id="viewport">
+            
+            <!-- The actual e-commerce canvas -->
+            <article class="vanguard-canvas" id="vanguard-site">
+                
+                <!-- Floating Ambient Grid Lines (Editorial Guideline System) -->
+                <div class="editorial-grid-lines">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                
+                <!-- Mouse-tracking Studio Light reflection -->
+                <div class="studio-spotlight" id="spotlight"></div>
+                
+                <!-- Header / Navigation Layer (Floating layer 3 in 3D mode) -->
+                <header class="vanguard-header floating-layer" data-depth="30">
+                    <div class="nav-left">
+                        <a href="#collections" class="nav-link active">Archive</a>
+                        <a href="#lookbook" class="nav-link">Lookbook</a>
+                        <a href="#labs" class="nav-link">Labs</a>
+                    </div>
+                    
+                    <div class="nav-center">
+                        <a href="#collections" class="brand-logo">VANGUARD</a>
+                    </div>
+                    
+                    <div class="nav-right">
+                        <button class="nav-icon-btn" id="btn-search" aria-label="Search">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                        <button class="nav-icon-btn" id="btn-cart-toggle" aria-label="Open shopping cart">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                            <span class="cart-count">0</span>
+                        </button>
+                    </div>
+                </header>
+
+                <!-- Page Transition Loader -->
+                <div class="atelier-loader hidden" id="atelier-loader">
+                    <div class="loader-content font-sans">
+                        <div class="loader-brand font-syne">VANGUARD</div>
+                        <div class="loader-status"><span class="pulse-dot"></span> FETCHING SPEC_FILE_R&D...</div>
+                        <div class="loader-progress-container">
+                            <div class="loader-progress-bar" id="loader-progress"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toast Notifications container (Floating layer 4 in 3D mode) -->
+                <div class="notification-toast floating-layer hidden" id="cart-toast" data-depth="60">
+                    <div class="toast-bar"></div>
+                    <div class="toast-content">
+                        <i class="fa-solid fa-circle-check text-neon"></i>
+                        <div>
+                            <h4>Item Added</h4>
+                            <p id="toast-item-name">Helios Tech Jacket</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROUTER VIEW CONTENT REGION -->
+                <div id="router-view" class="router-view-container">
+                     <!-- Dynamic content will be injected here via app.js templates -->
+                </div>
+
+                <!-- FOOTER -->
+                <footer class="vanguard-footer">
+                    <div class="footer-top">
+                        <div class="footer-col-brand">
+                            <h2 class="font-syne">VANGUARD</h2>
+                            <p class="font-sans">High-Fidelity Cyber Couture</p>
+                        </div>
+                        <div class="footer-links">
+                            <div class="link-col">
+                                <h4 class="font-syne">System</h4>
+                                <a href="#status">Node Status</a>
+                                <a href="#ledger">Ledger Verify</a>
+                                <a href="#contracts">Contracts</a>
+                            </div>
+                            <div class="link-col">
+                                <h4 class="font-syne">Atelier</h4>
+                                <a href="#sizing">Cyber-sizing</a>
+                                <a href="#care">Technical Care</a>
+                                <a href="#returns">Exchanges</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-bottom">
+                        <p class="font-sans">&copy; 2026 VANGUARD ATELIER CO. ALL RIGHTS REGISTERED.</p>
+                        <div class="social-icons">
+                            <a href="#instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="#twitter" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                            <a href="#discord" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+                        </div>
+                    </div>
+                </footer>
+
+                <!-- Sliding Glassmorphic Shopping Cart Drawer (Floating layer 4 in 3D mode) -->
+                <div class="cart-drawer-overlay" id="cart-overlay"></div>
+                <div class="cart-drawer floating-layer" id="cart-drawer" data-depth="45">
+                    <div class="cart-header">
+                        <h3 class="font-syne">VANGUARD BAG</h3>
+                        <button class="btn-close-cart" id="btn-cart-close" aria-label="Close shopping cart">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="cart-items" id="cart-items-container">
+                        <!-- Dynamic items loaded here -->
+                        <div class="empty-cart-message font-sans">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                            <p>Atelier bag is currently empty.</p>
+                            <span class="subtext">Select an artifact to begin custom configuration.</span>
+                        </div>
+                    </div>
+
+                    <div class="cart-footer">
+                        <div class="cart-subtotal font-sans">
+                            <span>Atelier Subtotal</span>
+                            <span id="cart-total-price" class="font-syne">$0.00</span>
+                        </div>
+                        <div class="cart-secure-checkout font-sans">
+                            <i class="fa-solid fa-lock text-neon"></i> Ledger Encrypted Checkout Secure
+                        </div>
+                        <button class="btn-checkout font-syne" id="btn-checkout">
+                            PROCEED TO REGISTER <i class="fa-solid fa-arrow-right-long"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </article>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>
